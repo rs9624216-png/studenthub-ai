@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #050705;
+  --bg-alt: #0a0f0a;
+  --card: #0b110b;
+  --glass: rgba(15, 22, 15, 0.45);
+  --glass-border: rgba(57, 255, 20, 0.25);
+  --green: #39ff14;
+  --green-soft: #7cff52;
+  --green-dim: rgba(57, 255, 20, 0.35);
+  --green-glow: rgba(57, 255, 20, 0.18);
+  --text: #f2f5f1;
+  --text-muted: #a4aca2;
+  --border: rgba(57, 255, 20, 0.28);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", sans-serif;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body .business-hero h1,
+body .proposal-header h1,
+body .dashboard-header h1,
+body .cockpit-title {
+  font-family: "Cormorant Garamond", serif !important;
+}
+
+body p,
+body li,
+body span,
+body small,
+body label,
+body input,
+body textarea,
+body select,
+body button,
+body a {
+  font-family: "Outfit", sans-serif !important;
+}
+
+.sidebar-brand h2,
+.business-sidebar h2,
+.brand-script {
+  font-family: "Dancing Script", cursive !important;
+}
