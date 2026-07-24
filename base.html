@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Personal Hub{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* ----- Global Reset & Base (Black/Green Theme) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0f0a;
+            color: #d4e6d4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        /* ----- Navbar (Black/Green) ----- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 20, 10, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            border: 1px solid rgba(0, 255, 100, 0.08);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar .logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(145deg, #b8ffb8, #00e676);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar .logo a::before {
+            content: "\f182";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 400;
+            -webkit-text-fill-color: #00e676;
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.15));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: #9ab89a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            letter-spacing: 0.2px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links li a:hover {
+            color: #e8ffe8;
+            background: rgba(0, 230, 118, 0.04);
+            border-color: rgba(0, 230, 118, 0.06);
+        }
+
+        .nav-links li a.active {
+            color: #00e676;
+            background: rgba(0, 230, 118, 0.06);
+            border-color: rgba(0, 230, 118, 0.08);
+        }
+
+        /* ----- Main content container ----- */
+        .main-content {
+            flex: 1;
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ----- Responsive Navbar ----- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem 1.5rem;
+                border-radius: 32px;
+            }
+
+            .navbar .logo {
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 0.2rem;
+            }
+
+            .nav-links li a {
+                padding: 0.4rem 0.9rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.8rem; }
+            .navbar { padding: 0.8rem 1rem; }
+            .nav-links li a { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('personal_hub') }}">Personal Hub</a>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="{{ url_for('personal_hub') }}" {% if request.endpoint == 'personal_hub' %}class="active"{% endif %}>
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('travel') }}" {% if request.endpoint == 'travel' %}class="active"{% endif %}>
+                    <i class="fas fa-plane-departure"></i> Travel
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('meal') }}" {% if request.endpoint == 'meal' %}class="active"{% endif %}>
+                    <i class="fas fa-utensils"></i> Meal
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('habit') }}" {% if request.endpoint == 'habit' %}class="active"{% endif %}>
+                    <i class="fas fa-bolt"></i> Habit
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('finance') }}" {% if request.endpoint == 'finance' %}class="active"{% endif %}>
+                    <i class="fas fa-chart-line"></i> Finance
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT BLOCK ===== -->
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

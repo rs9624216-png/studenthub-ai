@@ -1,0 +1,589 @@
+{% extends "base.html" %}
+
+{% block title %}Personal Hub · Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    /* ----- override body padding from base (keep consistent) ----- */
+    .main-content {
+        padding: 0;
+    }
+
+    /* ----- hub wrapper ----- */
+    .hub-wrapper {
+        width: 100%;
+    }
+
+    /* ----- top header (dark glass) ----- */
+    .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        background: rgba(10, 20, 10, 0.75);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: 48px;
+        padding: 0.8rem 2rem 0.8rem 2.2rem;
+        margin-bottom: 2.5rem;
+        border: 1px solid rgba(0, 255, 100, 0.12);
+        box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .brand i {
+        font-size: 1.9rem;
+        color: #00e676;
+        filter: drop-shadow(0 0 8px rgba(0, 230, 118, 0.2));
+    }
+
+    .brand span {
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(145deg, #b8ffb8, #00e676);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .user-area {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+    }
+
+    .user-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: rgba(20, 40, 20, 0.7);
+        padding: 0.25rem 0.9rem 0.25rem 0.25rem;
+        border-radius: 60px;
+        border: 1px solid rgba(0, 255, 100, 0.08);
+        backdrop-filter: blur(4px);
+    }
+
+    .avatar {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #00a84d, #00e676);
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0a0f0a;
+        font-weight: 700;
+        font-size: 0.9rem;
+        box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
+    }
+
+    .user-meta {
+        line-height: 1.3;
+    }
+
+    .user-meta .name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #d4e6d4;
+    }
+
+    .user-meta .plan {
+        font-size: 0.7rem;
+        font-weight: 600;
+        background: rgba(0, 230, 118, 0.12);
+        color: #00e676;
+        padding: 0.1rem 0.8rem;
+        border-radius: 30px;
+        display: inline-block;
+        letter-spacing: 0.3px;
+        border: 1px solid rgba(0, 230, 118, 0.06);
+    }
+
+    .notification-dot {
+        width: 12px;
+        height: 12px;
+        background: #00e676;
+        border-radius: 20px;
+        border: 2px solid #0a0f0a;
+        box-shadow: 0 0 16px rgba(0, 230, 118, 0.4);
+        animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ----- welcome block ----- */
+    .welcome-block {
+        background: rgba(15, 30, 15, 0.6);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 44px;
+        padding: 2.2rem 2.8rem;
+        margin-bottom: 2.8rem;
+        border: 1px solid rgba(0, 255, 100, 0.06);
+        box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.8rem;
+    }
+
+    .welcome-text h1 {
+        font-size: 2.1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #e8ffe8;
+        margin-bottom: 0.3rem;
+    }
+
+    .welcome-text h1 i {
+        color: #00e676;
+        margin-right: 6px;
+        text-shadow: 0 0 20px rgba(0, 230, 118, 0.15);
+    }
+
+    .welcome-text p {
+        color: #9ab89a;
+        font-size: 1rem;
+        max-width: 480px;
+        opacity: 0.85;
+    }
+
+    .stats-group {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        background: rgba(0, 30, 0, 0.5);
+        padding: 0.4rem 1.8rem 0.4rem 1.8rem;
+        border-radius: 60px;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 1px solid rgba(0, 255, 100, 0.06);
+        backdrop-filter: blur(4px);
+    }
+
+    .stat-item .num {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #e8ffe8;
+    }
+
+    .stat-item .label {
+        font-weight: 500;
+        font-size: 0.8rem;
+        color: #9ab89a;
+    }
+
+    .stat-item i {
+        color: #00e676;
+        font-size: 1.1rem;
+    }
+
+    /* ----- card grid ----- */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .card-link {
+        text-decoration: none;
+        display: block;
+        transition: transform 0.25s ease, box-shadow 0.3s;
+        border-radius: 32px;
+    }
+
+    .card-link:hover {
+        transform: translateY(-8px);
+    }
+
+    .card {
+        background: rgba(12, 28, 12, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 32px;
+        padding: 1.8rem 1.8rem 1.6rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0, 255, 100, 0.04);
+        box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.4);
+        transition: box-shadow 0.25s, border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+        box-shadow: 0 28px 48px -18px rgba(0, 230, 118, 0.06);
+        border-color: rgba(0, 255, 100, 0.12);
+        background: rgba(18, 38, 18, 0.8);
+    }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        background: rgba(0, 230, 118, 0.04);
+        border: 1px solid rgba(0, 230, 118, 0.04);
+    }
+
+    .card-tag {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        background: rgba(0, 230, 118, 0.04);
+        color: #66d98a;
+        padding: 0.2rem 1rem;
+        border-radius: 40px;
+        border: 1px solid rgba(0, 230, 118, 0.04);
+    }
+
+    .card h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.4rem;
+        color: #e8ffe8;
+    }
+
+    .card p {
+        color: #9ab89a;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+        opacity: 0.85;
+    }
+
+    .card-insight {
+        margin-top: auto;
+        margin-bottom: 1.2rem;
+    }
+
+    .insight-pill {
+        background: rgba(0, 230, 118, 0.04);
+        padding: 0.3rem 1.4rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #88ddaa;
+        display: inline-block;
+        border: 1px solid rgba(0, 230, 118, 0.04);
+    }
+
+    .insight-pill i {
+        margin-right: 6px;
+        color: #00e676;
+    }
+
+    .positive {
+        background: rgba(0, 230, 118, 0.06);
+        color: #66d98a;
+    }
+
+    .progress-track {
+        margin-top: 4px;
+    }
+
+    .progress-bar-bg {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 40px;
+        overflow: hidden;
+        margin-bottom: 0.4rem;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00a84d, #00e676);
+        border-radius: 40px;
+        width: 0%;
+        box-shadow: 0 0 16px rgba(0, 230, 118, 0.15);
+    }
+
+    .progress-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #9ab89a;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(0, 255, 100, 0.04);
+        padding-top: 1rem;
+        margin-top: 0.2rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #b8d8b8;
+    }
+
+    .card-footer i {
+        transition: transform 0.2s;
+        font-size: 1.1rem;
+        color: #00e676;
+    }
+
+    .card-link:hover .card-footer i {
+        transform: translateX(5px);
+    }
+
+    /* ----- action section ----- */
+    .action-section {
+        background: rgba(10, 20, 10, 0.5);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 44px;
+        padding: 1.8rem 2.2rem;
+        border: 1px solid rgba(0, 255, 100, 0.04);
+        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.4);
+        margin-bottom: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .action-section .title {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #e8ffe8;
+        letter-spacing: -0.01em;
+    }
+
+    .action-section .title i {
+        color: #00e676;
+        margin-right: 8px;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+    }
+
+    .action-btn {
+        background: rgba(0, 30, 0, 0.4);
+        border: 1px solid rgba(0, 255, 100, 0.04);
+        padding: 0.6rem 1.8rem;
+        border-radius: 60px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #b8d8b8;
+        transition: all 0.15s;
+        backdrop-filter: blur(4px);
+        cursor: default;
+        letter-spacing: 0.2px;
+    }
+
+    .action-btn i {
+        margin-right: 8px;
+        color: #00e676;
+    }
+
+    .action-btn:hover {
+        background: rgba(0, 230, 118, 0.04);
+        border-color: rgba(0, 230, 118, 0.10);
+        box-shadow: 0 0 30px rgba(0, 230, 118, 0.01);
+        transform: scale(1.02);
+    }
+
+    /* ----- extra footer ----- */
+    .extra-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        color: #7a9a7a;
+        font-size: 0.85rem;
+        padding: 0.2rem 0.5rem;
+    }
+
+    .extra-footer i {
+        color: #00e676;
+        margin-right: 4px;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 740px) {
+        .top-header { padding: 0.8rem 1.2rem; }
+        .welcome-block { flex-direction: column; align-items: flex-start; padding: 1.8rem; }
+        .stats-group { gap: 1rem; }
+        .action-section { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+        .stat-item { padding: 0.2rem 1rem; }
+        .card { padding: 1.5rem; }
+        .welcome-text h1 { font-size: 1.6rem; }
+        .top-header { flex-direction: column; align-items: stretch; }
+        .user-area { justify-content: flex-end; }
+    }
+</style>
+
+<div class="hub-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="top-header">
+        <div class="brand">
+            <i class="fas fa-brain"></i>
+            <span>Personal Hub</span>
+        </div>
+        <div class="user-area">
+            <div class="user-badge">
+                <div class="avatar">JS</div>
+                <div class="user-meta">
+                    <div class="name">Alex Morgan</div>
+                    <span class="plan">Pro Plan <i class="fas fa-crown" style="font-size:0.6rem; margin-left:4px;"></i></span>
+                </div>
+            </div>
+            <div class="notification-dot"></div>
+        </div>
+    </header>
+
+    <!-- ===== WELCOME + STATS ===== -->
+    <section class="welcome-block">
+        <div class="welcome-text">
+            <h1><i class="fas fa-hand-peace"></i> Welcome back, Alex</h1>
+            <p>Your intelligent life operating system — focus, plan, and grow with AI.</p>
+        </div>
+        <div class="stats-group">
+            <div class="stat-item"><i class="fas fa-fire"></i><span class="num">12</span><span class="label">Day streak</span></div>
+            <div class="stat-item"><i class="fas fa-suitcase"></i><span class="num">1</span><span class="label">Trip upcoming</span></div>
+            <div class="stat-item"><i class="fas fa-coins"></i><span class="num">$1,240</span><span class="label">Saved / mo</span></div>
+        </div>
+    </section>
+
+    <!-- ===== CARD GRID ===== -->
+    <section class="cards-grid">
+
+        <!-- Travel -->
+        <a href="{{ url_for('travel') }}" class="card-link">
+            <article class="card travel">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-plane-departure"></i></div>
+                    <span class="card-tag"><i class="fas fa-microchip"></i> AI powered</span>
+                </div>
+                <h2>Travel Planner</h2>
+                <p>Smart itineraries, flight comparison, and local gems — all tailored to your style.</p>
+                <div class="card-insight">
+                    <span class="insight-pill"><i class="fas fa-location-dot"></i> Next: Kyoto (Oct 12)</span>
+                </div>
+                <div class="card-footer">
+                    <span>Explore destinations</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </article>
+        </a>
+
+        <!-- Meal -->
+        <a href="{{ url_for('meal') }}" class="card-link">
+            <article class="card meal">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                    <span class="card-tag"><i class="fas fa-leaf"></i> smart nutrition</span>
+                </div>
+                <h2>Meal Planner</h2>
+                <p>Weekly recipes, auto-generated grocery lists, and precise macro tracking for your goals.</p>
+                <div class="card-insight">
+                    <span class="insight-pill"><i class="fas fa-fish"></i> Today: Mediterranean Salmon</span>
+                </div>
+                <div class="card-footer">
+                    <span>View meal plan</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </article>
+        </a>
+
+        <!-- Habit -->
+        <a href="{{ url_for('habit') }}" class="card-link">
+            <article class="card habit">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <span class="card-tag"><i class="fas fa-flag"></i> 3 active streaks</span>
+                </div>
+                <h2>Habit Coach</h2>
+                <p>AI accountability, check-ins, reminders, and visual progress to build lasting routines.</p>
+                <div class="card-insight">
+                    <div class="progress-track">
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <span class="progress-label"><i class="fas fa-check-circle" style="color:#00e676;"></i> 75% daily goals completed</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>Log progress</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </article>
+        </a>
+
+        <!-- Finance -->
+        <a href="{{ url_for('finance') }}" class="card-link">
+            <article class="card finance">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="card-tag"><i class="fas fa-robot"></i> automated</span>
+                </div>
+                <h2>Finance Advisor</h2>
+                <p>Spending analysis, budget optimization, and wealth tracking — all in one dashboard.</p>
+                <div class="card-insight">
+                    <span class="insight-pill positive"><i class="fas fa-arrow-up"></i> 14% savings growth</span>
+                </div>
+                <div class="card-footer">
+                    <span>Review portfolio</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </article>
+        </a>
+
+    </section>
+
+    <!-- ===== QUICK ACTIONS ===== -->
+    <section class="action-section">
+        <span class="title"><i class="fas fa-bolt"></i> Quick actions</span>
+        <div class="action-buttons">
+            <span class="action-btn"><i class="fas fa-plus-circle"></i> Plan new trip</span>
+            <span class="action-btn"><i class="fas fa-plus-circle"></i> Dinner idea</span>
+            <span class="action-btn"><i class="fas fa-plus-circle"></i> Check-in habit</span>
+            <span class="action-btn"><i class="fas fa-plus-circle"></i> Log expense</span>
+        </div>
+    </section>
+
+    <!-- extra footer -->
+    <div class="extra-footer">
+        <span><i class="fas fa-clock"></i> Last activity: 2h ago · Habit check-in completed</span>
+        <span><i class="fas fa-calendar-alt"></i> Next milestone: 5-day streak goal</span>
+        <span><i class="fas fa-bell"></i> 2 reminders pending</span>
+    </div>
+
+</div>
+{% endblock %}
